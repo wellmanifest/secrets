@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.dev/schemas/secrets/browser-vault-profile/v1",
+  "title": "Wellmanifest Browser Portable Vault Profile v1 (SEC-002)",
+  "description": "Normative WebCrypto AES-256-GCM + PBKDF2-SHA256 portable browser vault profile with AAD binding and multi-tab concurrency safety.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "cipher",
+    "kdf",
+    "aad",
+    "concurrency_control",
+    "lock_timeout_seconds",
+    "no_plaintext_storage"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "wellmanifest.secrets/browser-vault-profile/v1"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "cipher": {
+      "type": "string",
+      "const": "AES-256-GCM"
+    },
+    "kdf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "iterations", "salt_bytes", "iv_bytes"],
+      "properties": {
+        "algorithm": { "type": "string", "enum": ["PBKDF2-SHA256", "scrypt"] },
+        "iterations": { "type": "integer", "minimum": 600000 },
+        "salt_bytes": { "type": "integer", "minimum": 16 },
+        "iv_bytes": { "type": "integer", "const": 12 }
+      }
+    },
+    "aad": {
+      "type": "string",
+      "minLength": 8,
+      "description": "Explicit Additional Authenticated Data binding schema, KDF and cipher."
+    },
+    "concurrency_control": {
+      "type": "string",
+      "enum": ["web-locks-cas", "broadcast-epoch-cas"]
+    },
+    "lock_timeout_seconds": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 900
+    },
+    "no_plaintext_storage": {
+      "type": "boolean",
+      "const": true
+    },
+    "hardware_identity_binding": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}
