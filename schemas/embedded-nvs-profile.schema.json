@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.dev/schemas/secrets/embedded-nvs-profile/v1",
+  "title": "Wellmanifest Embedded Secret Storage Profile v1 (SEC-003)",
+  "description": "Normative embedded NVS secret ownership, encryption evidence, BLE bond non-exportability, factory reset, and key rotation profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "target_board",
+    "key_ownership",
+    "nvs_encryption",
+    "ble_bond_export_allowed",
+    "factory_reset_wipes_nvs",
+    "hardware_recovery",
+    "key_rotation"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "wellmanifest.secrets/embedded-nvs-profile/v1"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "target_board": {
+      "type": "string",
+      "minLength": 3
+    },
+    "key_ownership": {
+      "type": "string",
+      "enum": ["device-efuse-unique", "secure-element", "development-unencrypted-nonprod"]
+    },
+    "nvs_encryption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "evidence_state", "protected_nvs_gap_guard"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "evidence_state": { "type": "string", "enum": ["hardware-verified", "simulated-only", "unverified"] },
+        "protected_nvs_gap_guard": { "type": "boolean", "const": true }
+      }
+    },
+    "ble_bond_export_allowed": {
+      "type": "boolean",
+      "const": false,
+      "description": "BLE long-term pairing keys (LTK) must never be exported by default."
+    },
+    "factory_reset_wipes_nvs": {
+      "type": "boolean",
+      "const": true
+    },
+    "hardware_recovery": {
+      "type": "string",
+      "enum": ["physical-button-ap", "usb-serial-physical-consent", "jtag-disabled-prod"]
+    },
+    "key_rotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supported", "re_pair_required_on_board_swap"],
+      "properties": {
+        "supported": { "type": "boolean", "const": true },
+        "re_pair_required_on_board_swap": { "type": "boolean", "const": true }
+      }
+    },
+    "credential_refs": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^secret://[a-z0-9._/-]+$" }
+    }
+  }
+}
