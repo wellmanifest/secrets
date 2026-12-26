@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/wellmanifest/dsl/b7d0595c95e5abbb48ebfdbdae0bc6d43c6f82f4/schemas/dsl-manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/wellmanifest/dsl/c9b44856168e80a0738342d0551c0f2ff64012c2/schemas/dsl-manifest.schema.json",
   "schema": "wellmanifest.dsl/manifest/v1",
   "id": "wellmanifest.secrets",
   "name": "Wellmanifest Secrets & Credential Vault Standard",
@@ -14,7 +14,6 @@
       "responsibilities": [
         "semantics",
         "validation",
-        "cryptography-policy",
         "compatibility",
         "security"
       ]
@@ -39,46 +38,150 @@
   ],
   "artifacts": [
     {
-      "id": "schema:credential-envelope",
       "path": "schemas/credential-envelope.schema.json",
-      "mediaType": "application/schema+json",
-      "purpose": "JSON Schema for authenticated AES-256-GCM credential envelopes"
+      "role": "normative-source",
+      "digest": "sha256:2c051c28a6513e365d9da1006e75633061fd339f17619caebfbe91bb5c611d8c"
     },
     {
-      "id": "schema:vault-manifest",
       "path": "schemas/vault-manifest.schema.json",
-      "mediaType": "application/schema+json",
-      "purpose": "JSON Schema for origin-bound secret storage manifests and scopes"
+      "role": "schema",
+      "digest": "sha256:d13768e66ecf84daf134e8989a716c4bb66ff76e1b28f7ea583bdf1d749f18ce"
     },
     {
-      "id": "schema:secret-lease",
       "path": "schemas/secret-lease.schema.json",
-      "mediaType": "application/schema+json",
-      "purpose": "JSON Schema for bounded, short-lived secret lease receipts"
+      "role": "schema",
+      "digest": "sha256:022c9b61c524764f0ed9758f218bf8a1f3bf52a0c0f6787793cdf59c82f299c8"
     },
     {
-      "id": "doc:specification",
+      "path": "schemas/browser-vault-profile.schema.json",
+      "role": "schema",
+      "digest": "sha256:882442971f7e0e97a9cb51bbb156fd8c711696a4a2fd4ac0de04a18a4ebf6c19"
+    },
+    {
+      "path": "schemas/embedded-nvs-profile.schema.json",
+      "role": "schema",
+      "digest": "sha256:fa15637fb3bd5436a60c640155354421bd206bbfb503d2397110423e261f62c3"
+    },
+    {
       "path": "docs/SPEC.md",
-      "mediaType": "text/markdown",
-      "purpose": "Normative cryptography, origin-binding, and storage requirements"
+      "role": "documentation",
+      "digest": "sha256:bb60098d049ad91775d709318123841b0058bfcccb92e2331391ccb23b5424d3"
     },
     {
-      "id": "doc:architecture",
       "path": "docs/ARCHITECTURE.md",
-      "mediaType": "text/markdown",
-      "purpose": "Cross-standard boundary matrix and vault federation comparison"
+      "role": "documentation",
+      "digest": "sha256:b73b88a22fd992794e66ce77f9bc0a604f41483888b1ce60d2c65057ecc4035b"
     },
     {
-      "id": "doc:adoption",
       "path": "docs/ADOPTION_GUIDE.md",
-      "mediaType": "text/markdown",
-      "purpose": "Adoption and migration guidance for Willman, Willmux, Taskand, and Subactor"
+      "role": "documentation",
+      "digest": "sha256:122ea09c53c4f439ac157a603a6d6f4c3aa7a12a3d7ea20e34a72e582462aff9"
     },
     {
-      "id": "tool:conformance",
       "path": "standard/conformance.py",
-      "mediaType": "text/x-python",
-      "purpose": "Dependency-free reference conformance validator"
+      "role": "parser-contract",
+      "digest": "sha256:552bc657ff681d4902bf6753032efe17adb718feb2bb08e96938a439eec750bd"
+    },
+    {
+      "path": "standard/test_profiles_conformance.py",
+      "role": "example",
+      "digest": "sha256:7c9938883c7a4f3afc935d0db2322a40cb0db1de094011a309d33fa7d76abcc6"
     }
-  ]
+  ],
+  "namespaces": [
+    {
+      "prefix": "wellmanifest",
+      "uri": "https://wellmanifest.com/"
+    }
+  ],
+  "projections": [],
+  "lifecycle": {
+    "compatibility": "semver",
+    "stability": "experimental",
+    "breaking": "major",
+    "additive": "minor",
+    "fix": "patch"
+  },
+  "semantics": {
+    "effectModel": "declarative-policy",
+    "unknownPolicy": "reject",
+    "authoritySchema": null
+  },
+  "llm": {
+    "mode": "none",
+    "requestSchemas": [],
+    "responseSchemas": [],
+    "naturalLanguage": "forbidden",
+    "sourceSchema": null,
+    "decisionProtocol": "none",
+    "modelAuthority": "none",
+    "strict": true
+  },
+  "documentation": {
+    "vocabularyKind": "documents",
+    "commandRoot": "docs",
+    "errorRoot": "docs/ERROR",
+    "criticalRoot": "docs/CRITICAL",
+    "commands": [],
+    "errorCodes": [],
+    "criticalCodes": []
+  },
+  "findingPolicy": {
+    "schema": "wellmanifest.dsl/findings/v1",
+    "requiredProducers": [
+      "wellmanifest.secrets"
+    ],
+    "securityProducers": [
+      "wellmanifest.secrets"
+    ],
+    "blockingSeverities": [
+      "error",
+      "critical"
+    ],
+    "requireEvaluable": true,
+    "blockUnresolvedSecurity": true
+  },
+  "publicationPolicy": {
+    "declaredTier": "review",
+    "deterministic": true,
+    "independentReview": true,
+    "externalAuthority": false,
+    "runtimeIsolation": false
+  },
+  "conformance": {
+    "levels": [
+      "manifest"
+    ],
+    "commands": [
+      "python3 -B standard/conformance.py",
+      "python3 -B standard/test_profiles_conformance.py"
+    ],
+    "validExamples": [],
+    "invalidExamples": []
+  },
+  "mappings": [
+    {
+      "standard": "wellmanifest.dsl",
+      "version": "0.1.0-dev",
+      "relation": "implements",
+      "uri": "https://github.com/wellmanifest/dsl/tree/c9b44856168e80a0738342d0551c0f2ff64012c2"
+    }
+  ],
+  "standardsLock": {
+    "schema": "wellmanifest.standards-lock/v1",
+    "entries": [
+      {
+        "standard": "wellmanifest.dsl",
+        "version": "0.1.0-dev",
+        "repository": "https://github.com/wellmanifest/dsl",
+        "revision": "c9b44856168e80a0738342d0551c0f2ff64012c2",
+        "contracts": [
+          {
+            "ref": "https://wellmanifest.com/schemas/dsl-manifest/v1",
+            "digest": "sha256:e64b59c27c6ae20b7a889b03a33eddaab80c29d93492ac838bd6e06e6a74cf15"
+          }
+        ]
+      }
+    ]
+  }
 }

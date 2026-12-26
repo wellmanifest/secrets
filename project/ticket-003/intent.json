@@ -1,0 +1,12 @@
+{
+  "schema": "wellmanifest.new-project/intent/v1",
+  "ticket": "ticket-003",
+  "summary": "Align dsl-manifest.json with wellmanifest/dsl c9b44856 (Issue #3, PLF-004)",
+  "allowedPaths": [
+    "dsl-manifest.json",
+    "project/ticket-003/**"
+  ],
+  "goal": {
+    "outcome": "Resolve all 41 dsl_check validation errors in wellmanifest/secrets/dsl-manifest.json without modifying schemas/*.json or historical identifiers."
+  }
+}
