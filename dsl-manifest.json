@@ -75,7 +75,7 @@
     {
       "path": "docs/ADOPTION_GUIDE.md",
       "role": "documentation",
-      "digest": "sha256:122ea09c53c4f439ac157a603a6d6f4c3aa7a12a3d7ea20e34a72e582462aff9"
+      "digest": "sha256:ec2cc3b1717b2705165438f9419e616b4c80bcde5d4db7b82d9d8f48565fe075"
     },
     {
       "path": "standard/conformance.py",
