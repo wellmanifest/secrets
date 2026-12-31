@@ -1,0 +1,13 @@
+{
+  "schema": "wellmanifest.new-project/intent/v1",
+  "ticket": "ticket-004",
+  "summary": "Document exec --fields/--prefix contract and api.* host verification (PLF-44484)",
+  "allowedPaths": [
+    "docs/ADOPTION_GUIDE.md",
+    "dsl-manifest.json",
+    "project/ticket-004/**"
+  ],
+  "goal": {
+    "outcome": "Document the secret-injection exec contract and api.* verification rule in ADOPTION_GUIDE.md while keeping dsl-manifest.json digests valid."
+  }
+}
