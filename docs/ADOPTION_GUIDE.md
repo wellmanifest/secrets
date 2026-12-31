@@ -85,3 +85,27 @@ Uses dual backend:
 
 ### Next Step
 Standardize lease receipt logging according to `schemas/secret-lease.schema.json`.
+
+---
+
+## 6. CLI Child-Process Injection & Non-REST Endpoint Verification
+
+### Environment-Prefix Injection (`exec --fields ... --prefix ...`)
+When a conforming secret CLI (such as `lockerless`) launches a child process,
+secrets MUST be injected as ephemeral environment variables rather than command
+arguments, stdin echoes, or temporary files:
+
+```bash
+lockerless exec --name <entry> --origin https://<host> \
+  --fields username,password --prefix REG_ -- <command>
+```
+
+Rules:
+- Reject any pattern that passes secret values as CLI flags, URLs, or logged
+  JSON payloads (`SECRET-STORE-005`).
+- Browser automation helpers MUST clear injected input fields immediately after
+  form submission and never serialize DOM values or cookies into receipts.
+- Never infer that a vault entry named `*-api` or targeting `https://api.*`
+  exposes a JSON/REST API solely from its name or origin; verify the response
+  `Content-Type` and schema before attempting API authentication (some
+  registrars serve HTML web portals on `api.*` subdomains).
